@@ -29,4 +29,4 @@ CUDA与OpenCV插值量化可能相差一个灰度级，精度影响需要单独�
 
 完整环境、CMake参数、训练、导出和原生推理命令见[英文说明](README.md)。
 项目目录下的`artifacts`、`data`、`.tools`、`.venv`为本机生成文件，不上传Git。
-阅读[结果报告](docs/results.md)及[第三方来源](THIRD_PARTY_NOTICES.md)。
+阅读[中文实测结果](docs/results.zh-CN.md)、[完整结果报告](docs/results.md)及[第三方来源](THIRD_PARTY_NOTICES.md)。

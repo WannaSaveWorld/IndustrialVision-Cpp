@@ -11,6 +11,9 @@ int main() {
     auto ds=decode({20,120,100,180,.8f,2},t,.25f,6);
     assert(ds.size()==1 && ds[0].x1==10 && ds[0].y1==10 && ds[0].x2==50 && ds[0].y2==40);
     assert(decode({0,0,1,1,.1f,0},t,.25f,6).empty());
+    bool nonfinite=false;
+    try { decode({0,0,1,1,NAN,0},t,.25f,6); } catch(const std::exception&) { nonfinite=true; }
+    assert(nonfinite);
     bool invalid=false;
     try { transform(0,2,320); } catch(const std::exception&) { invalid=true; }
     assert(invalid);

@@ -1,0 +1,50 @@
+{
+  "ort-python-cuda": {
+    "reference_boxes_at_confidence": 0.25,
+    "count": 652,
+    "matched_iou_ge_05": 652,
+    "missed": 0,
+    "mean_matched_iou": 0.9995065512384499,
+    "mean_matched_score_error": 0.0010714619163355212
+  },
+  "trt-fp32-cpu": {
+    "reference_boxes_at_confidence": 0.25,
+    "count": 652,
+    "matched_iou_ge_05": 652,
+    "missed": 0,
+    "mean_matched_iou": 0.9999994707165348,
+    "mean_matched_score_error": 1.6165931531988039e-06
+  },
+  "trt-fp16-cpu": {
+    "reference_boxes_at_confidence": 0.25,
+    "count": 652,
+    "matched_iou_ge_05": 652,
+    "missed": 0,
+    "mean_matched_iou": 0.9974845123822766,
+    "mean_matched_score_error": 0.006088433867217573
+  },
+  "trt-fp16-cuda": {
+    "reference_boxes_at_confidence": 0.25,
+    "count": 652,
+    "matched_iou_ge_05": 652,
+    "missed": 0,
+    "mean_matched_iou": 0.9938409569792309,
+    "mean_matched_score_error": 0.016973187084212624
+  },
+  "trt-int8-cpu": {
+    "reference_boxes_at_confidence": 0.25,
+    "count": 652,
+    "matched_iou_ge_05": 641,
+    "missed": 11,
+    "mean_matched_iou": 0.8879390645144553,
+    "mean_matched_score_error": 0.3313177393025801
+  },
+  "trt-int8-cuda": {
+    "reference_boxes_at_confidence": 0.25,
+    "count": 652,
+    "matched_iou_ge_05": 643,
+    "missed": 9,
+    "mean_matched_iou": 0.8908602215877744,
+    "mean_matched_score_error": 0.329860722249255
+  }
+}

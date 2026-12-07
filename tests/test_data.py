@@ -28,3 +28,8 @@ def test_unknown_class_fails(tmp_path):
     p=tmp_path/'raw/annotations/scratches_0.xml'
     p.write_text(p.read_text().replace('scratches','mystery'))
     with pytest.raises(ValueError,match='class'):prepare_neu(tmp_path/'raw',tmp_path/'out',42)
+
+def test_orphan_image_is_not_silently_omitted(tmp_path):
+    fixture(tmp_path/'raw')
+    (tmp_path/'raw/annotations/scratches_0.xml').unlink()
+    with pytest.raises(ValueError,match='annotation'):prepare_neu(tmp_path/'raw',tmp_path/'out',42)

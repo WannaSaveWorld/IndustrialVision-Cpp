@@ -1,0 +1,1336 @@
+{
+  "environment": {
+    "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "torch": "2.11.0+cu128",
+    "ultralytics": "8.4.220",
+    "onnxruntime_python": "1.23.2",
+    "tensorrt": "10.16.1.11",
+    "gpu": "NVIDIA GeForce RTX 5060"
+  },
+  "weights_sha256": "9857c566a902093526e8efd377d4fcc03b7ece542482e154ae843f14064b0013",
+  "onnx_sha256": "84e45c7c3aef53300fcb8a9d8a0ebd9db5dc5018f0e1d48a644db5d5e94d0ae5",
+  "split_counts": {
+    "train": 1257,
+    "val": 267,
+    "test": 273
+  },
+  "metrics": {
+    "ort-cpu": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.7363712059590518,
+      "mAP50_95": 0.414920649806969,
+      "per_class": {
+        "0": {
+          "AP50": 0.3331638846511078,
+          "AP50_95": 0.11474070844083861
+        },
+        "1": {
+          "AP50": 0.8496793968570077,
+          "AP50_95": 0.4533985434742357
+        },
+        "2": {
+          "AP50": 0.9049444915460071,
+          "AP50_95": 0.579819889918421
+        },
+        "3": {
+          "AP50": 0.8432924560107743,
+          "AP50_95": 0.5288159174474628
+        },
+        "4": {
+          "AP50": 0.5882046171467099,
+          "AP50_95": 0.24694333749954672
+        },
+        "5": {
+          "AP50": 0.8989423895427041,
+          "AP50_95": 0.5658055020613092
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "trt-fp32-cpu": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.7363724309123599,
+      "mAP50_95": 0.4149213057857016,
+      "per_class": {
+        "0": {
+          "AP50": 0.3331712343709568,
+          "AP50_95": 0.11474464431323383
+        },
+        "1": {
+          "AP50": 0.8496793968570077,
+          "AP50_95": 0.4533985434742357
+        },
+        "2": {
+          "AP50": 0.9049444915460071,
+          "AP50_95": 0.579819889918421
+        },
+        "3": {
+          "AP50": 0.8432924560107743,
+          "AP50_95": 0.5288159174474628
+        },
+        "4": {
+          "AP50": 0.5882046171467099,
+          "AP50_95": 0.24694333749954672
+        },
+        "5": {
+          "AP50": 0.8989423895427041,
+          "AP50_95": 0.5658055020613092
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "trt-fp16-cpu": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.7377438057028063,
+      "mAP50_95": 0.41569637124735903,
+      "per_class": {
+        "0": {
+          "AP50": 0.3338997041129698,
+          "AP50_95": 0.11465241692512984
+        },
+        "1": {
+          "AP50": 0.8527754448594431,
+          "AP50_95": 0.4545170076938362
+        },
+        "2": {
+          "AP50": 0.9053103554357181,
+          "AP50_95": 0.5803535773341538
+        },
+        "3": {
+          "AP50": 0.8466342757491788,
+          "AP50_95": 0.5322789106037631
+        },
+        "4": {
+          "AP50": 0.58879763482945,
+          "AP50_95": 0.24695704067069862
+        },
+        "5": {
+          "AP50": 0.8990454192300775,
+          "AP50_95": 0.5654192742565727
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "trt-fp16-cuda": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.7355818230792114,
+      "mAP50_95": 0.4155063258195286,
+      "per_class": {
+        "0": {
+          "AP50": 0.3320204162606373,
+          "AP50_95": 0.11506122332075908
+        },
+        "1": {
+          "AP50": 0.8512727234300836,
+          "AP50_95": 0.4587909586624134
+        },
+        "2": {
+          "AP50": 0.9058533029221355,
+          "AP50_95": 0.579553576561079
+        },
+        "3": {
+          "AP50": 0.8408408529088764,
+          "AP50_95": 0.5311436395333746
+        },
+        "4": {
+          "AP50": 0.5832149167840982,
+          "AP50_95": 0.2457346076480808
+        },
+        "5": {
+          "AP50": 0.9002887261694372,
+          "AP50_95": 0.562753949191465
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "trt-int8-cpu": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.6584995159852313,
+      "mAP50_95": 0.3394277351481439,
+      "per_class": {
+        "0": {
+          "AP50": 0.3447576716472813,
+          "AP50_95": 0.1104335408101205
+        },
+        "1": {
+          "AP50": 0.7271650199553512,
+          "AP50_95": 0.34589279615733715
+        },
+        "2": {
+          "AP50": 0.8733565352778763,
+          "AP50_95": 0.5444365729985953
+        },
+        "3": {
+          "AP50": 0.7518354284094619,
+          "AP50_95": 0.4487318635562145
+        },
+        "4": {
+          "AP50": 0.3945642474846105,
+          "AP50_95": 0.14804449633400102
+        },
+        "5": {
+          "AP50": 0.8593181931368061,
+          "AP50_95": 0.43902714103259494
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "trt-int8-cuda": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.6537545737532419,
+      "mAP50_95": 0.34144546887149263,
+      "per_class": {
+        "0": {
+          "AP50": 0.33698296542136946,
+          "AP50_95": 0.11771545876188291
+        },
+        "1": {
+          "AP50": 0.752585857964046,
+          "AP50_95": 0.3357794960745138
+        },
+        "2": {
+          "AP50": 0.881435518110366,
+          "AP50_95": 0.5493545229694534
+        },
+        "3": {
+          "AP50": 0.6956254715985898,
+          "AP50_95": 0.44387908989695335
+        },
+        "4": {
+          "AP50": 0.4144048817199785,
+          "AP50_95": 0.16137485335983148
+        },
+        "5": {
+          "AP50": 0.8414927477051015,
+          "AP50_95": 0.4405693921663206
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "ort-python-cuda": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.7362770338073217,
+      "mAP50_95": 0.41486631665998086,
+      "per_class": {
+        "0": {
+          "AP50": 0.33316381711690474,
+          "AP50_95": 0.11488748427604815
+        },
+        "1": {
+          "AP50": 0.8494622223823345,
+          "AP50_95": 0.4532464288363367
+        },
+        "2": {
+          "AP50": 0.9054269729386867,
+          "AP50_95": 0.5799232223032817
+        },
+        "3": {
+          "AP50": 0.8431460714896276,
+          "AP50_95": 0.5291945771615885
+        },
+        "4": {
+          "AP50": 0.5875538494477949,
+          "AP50_95": 0.2466701241154568
+        },
+        "5": {
+          "AP50": 0.898909269468582,
+          "AP50_95": 0.5652760632671736
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    },
+    "pytorch-cpu": {
+      "images": 273,
+      "split": "test",
+      "mAP50": 0.7363724309123599,
+      "mAP50_95": 0.41492126397817,
+      "per_class": {
+        "0": {
+          "AP50": 0.3331712343709568,
+          "AP50_95": 0.11474439346804452
+        },
+        "1": {
+          "AP50": 0.8496793968570077,
+          "AP50_95": 0.4533985434742357
+        },
+        "2": {
+          "AP50": 0.9049444915460071,
+          "AP50_95": 0.579819889918421
+        },
+        "3": {
+          "AP50": 0.8432924560107743,
+          "AP50_95": 0.5288159174474628
+        },
+        "4": {
+          "AP50": 0.5882046171467099,
+          "AP50_95": 0.24694333749954672
+        },
+        "5": {
+          "AP50": 0.8989423895427041,
+          "AP50_95": 0.5658055020613092
+        }
+      },
+      "scope": "Ultralytics 8.4.220 confidence-ranked greedy matching and AP integration; continuous xyxy labels; fixed project decoding; no COCO crowd/ignore handling"
+    }
+  },
+  "benchmarks": {
+    "fp16-cpu-serial": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.011893294338007277,
+          "p50": 0.004095999989658594,
+          "p95": 0.05500800162553787
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09328058596714076,
+          "p50": 0.09536000341176987,
+          "p95": 0.11151999980211258
+        },
+        "inference_ms": {
+          "mean": 1.7688875614650665,
+          "p50": 1.541375994682312,
+          "p95": 2.776832103729248
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 12.681850183150196,
+          "p50": 11.6099,
+          "p95": 18.615699999999997
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.2028023052512486,
+          "p50": 0.1977760000203736,
+          "p95": 0.2274079999729991
+        },
+        "service_without_queue_ms": {
+          "mean": 2.0860360302937453,
+          "p50": 1.8542040538340805,
+          "p95": 3.1153640516266226
+        },
+        "throughput_fps": 475.79153498889036,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1721.3421,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.010917040336620113,
+          "p50": 0.004095999989658594,
+          "p95": 0.05503999814391136
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09391507697411072,
+          "p50": 0.09510400146245956,
+          "p95": 0.10860799998044968
+        },
+        "inference_ms": {
+          "mean": 1.743177453094641,
+          "p50": 1.5521600246429443,
+          "p95": 2.7446720600128174
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 12.541453724053735,
+          "p50": 11.6901,
+          "p95": 18.8568
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.20473461782455293,
+          "p50": 0.1977760000203736,
+          "p95": 0.2433760000203736
+        },
+        "service_without_queue_ms": {
+          "mean": 2.0619881442738843,
+          "p50": 1.8614719596408307,
+          "p95": 3.121796019171178
+        },
+        "throughput_fps": 480.9331441858706,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1702.9394,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.011596112374457393,
+          "p50": 0.004095999989658594,
+          "p95": 0.054655998945236206
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09319525275274802,
+          "p50": 0.09481599926948547,
+          "p95": 0.1082879975438118
+        },
+        "inference_ms": {
+          "mean": 1.7226379480990734,
+          "p50": 1.5548479557037354,
+          "p95": 2.7747840881347656
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 12.36712539682541,
+          "p50": 11.495000000000001,
+          "p95": 18.764100000000003
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.20230207570154948,
+          "p50": 0.19780799997299908,
+          "p95": 0.2224760000203736
+        },
+        "service_without_queue_ms": {
+          "mean": 2.0388344414308803,
+          "p50": 1.864895992029179,
+          "p95": 3.1145120030795224
+        },
+        "throughput_fps": 486.7773384762538,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1682.4941,
+        "warmup_per_slot": 20
+      }
+    ],
+    "fp16-cpu-async": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.0067480928554530546,
+          "p50": 0.004095999989658594,
+          "p95": 0.025119999423623085
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09474856162191311,
+          "p50": 0.09004800021648407,
+          "p95": 0.12470400333404541
+        },
+        "inference_ms": {
+          "mean": 1.608938980597425,
+          "p50": 1.5037440061569214,
+          "p95": 2.5462400913238525
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 10.7451568986569,
+          "p50": 10.773599999999998,
+          "p95": 16.331
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.2030946080598843,
+          "p50": 0.1974079999729991,
+          "p95": 0.2212079999729991
+        },
+        "service_without_queue_ms": {
+          "mean": 1.9242755422799738,
+          "p50": 1.8135320384507068,
+          "p95": 2.8980080899372695
+        },
+        "throughput_fps": 554.784832900705,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1476.248,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.009115233267992916,
+          "p50": 0.004095999989658594,
+          "p95": 0.03276799991726875
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.0938881952292826,
+          "p50": 0.09011200070381165,
+          "p95": 0.12300799787044525
+        },
+        "inference_ms": {
+          "mean": 1.6994615861638853,
+          "p50": 1.5512640476226807,
+          "p95": 2.7534399032592773
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 13.029622222222224,
+          "p50": 12.510900000000001,
+          "p95": 20.8463
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.20401576067669155,
+          "p50": 0.19780799997299908,
+          "p95": 0.2392760000203736
+        },
+        "service_without_queue_ms": {
+          "mean": 2.019471251528327,
+          "p50": 1.8657280295920557,
+          "p95": 3.1165279983405956
+        },
+        "throughput_fps": 519.9783755024791,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1575.0655,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.01241662520238668,
+          "p50": 0.004095999989658594,
+          "p95": 0.05471999943256378
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09072046881593919,
+          "p50": 0.08979199826717377,
+          "p95": 0.1117120012640953
+        },
+        "inference_ms": {
+          "mean": 1.7526153061125014,
+          "p50": 1.5562560558319092,
+          "p95": 2.857088088989258
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 13.727271306471309,
+          "p50": 12.5953,
+          "p95": 22.2714
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.2047891282030003,
+          "p50": 0.19807600002037362,
+          "p95": 0.2280079999729991
+        },
+        "service_without_queue_ms": {
+          "mean": 2.0721479996403,
+          "p50": 1.8671800096829423,
+          "p95": 3.2087480758592486
+        },
+        "throughput_fps": 498.4051339988675,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1643.2415,
+        "warmup_per_slot": 20
+      }
+    ],
+    "fp16-cuda-serial": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.010630876704042957,
+          "p50": 0.004095999989658594,
+          "p95": 0.05446400120854378
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.051940610531662955,
+          "p50": 0.05363199859857559,
+          "p95": 0.06857600063085556
+        },
+        "inference_ms": {
+          "mean": 1.7037021540314579,
+          "p50": 1.4975359439849854,
+          "p95": 2.7989439964294434
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 6.518924786324782,
+          "p50": 3.7881,
+          "p95": 17.5261
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.04003206354732103,
+          "p50": 0.033092000111937525,
+          "p95": 0.06182400172352791
+        },
+        "service_without_queue_ms": {
+          "mean": 1.8156441663529443,
+          "p50": 1.60386795309335,
+          "p95": 2.9225720502592623
+        },
+        "throughput_fps": 529.5266380993835,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1546.6644,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.005320517767575525,
+          "p50": 0.004095999989658594,
+          "p95": 0.004800000227987766
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05446900124690053,
+          "p50": 0.05375999957323074,
+          "p95": 0.06188800185918808
+        },
+        "inference_ms": {
+          "mean": 1.551519961147518,
+          "p50": 1.5045759677886963,
+          "p95": 1.91103994846344
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 4.507500854700858,
+          "p50": 3.6883999999999997,
+          "p95": 8.7033
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.03876499632999457,
+          "p50": 0.03366399913728237,
+          "p95": 0.048691998505592346
+        },
+        "service_without_queue_ms": {
+          "mean": 1.6603954777129895,
+          "p50": 1.611060053151846,
+          "p95": 2.0241359982199967
+        },
+        "throughput_fps": 573.9501075473178,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1426.9533,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.00705465206976466,
+          "p50": 0.004095999989658594,
+          "p95": 0.029055999591946602
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.053527521406174144,
+          "p50": 0.05353600159287453,
+          "p95": 0.06387200206518173
+        },
+        "inference_ms": {
+          "mean": 1.587246026748266,
+          "p50": 1.5118399858474731,
+          "p95": 1.9773759841918945
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 5.465200854700858,
+          "p50": 3.7345,
+          "p95": 11.312
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.03924528942924008,
+          "p50": 0.03364400092959404,
+          "p95": 0.054768000829219815
+        },
+        "service_without_queue_ms": {
+          "mean": 1.6960172014971597,
+          "p50": 1.6208280556924641,
+          "p95": 2.117171959489584
+        },
+        "throughput_fps": 564.1081732179898,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1451.8492,
+        "warmup_per_slot": 20
+      }
+    ],
+    "fp16-cuda-async": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.00537248354937349,
+          "p50": 0.004095999989658594,
+          "p95": 0.009056000038981438
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05895075944430844,
+          "p50": 0.054016001522541046,
+          "p95": 0.10108800232410431
+        },
+        "inference_ms": {
+          "mean": 1.581808721480643,
+          "p50": 1.5156160593032837,
+          "p95": 2.022592067718506
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 6.168734798534796,
+          "p50": 5.3405,
+          "p95": 10.956800000000001
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.044500200255897654,
+          "p50": 0.03674399921894073,
+          "p95": 0.08487999914884567
+        },
+        "service_without_queue_ms": {
+          "mean": 1.7015517007497567,
+          "p50": 1.6317400045290589,
+          "p95": 2.172263947749138
+        },
+        "throughput_fps": 581.9000108209245,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1407.4583,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.010325333380716898,
+          "p50": 0.004095999989658594,
+          "p95": 0.04569600149989128
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.06055958981208403,
+          "p50": 0.05430399999022484,
+          "p95": 0.11763200163841248
+        },
+        "inference_ms": {
+          "mean": 1.776440847778786,
+          "p50": 1.612064003944397,
+          "p95": 2.798975944519043
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 9.498010744810738,
+          "p50": 8.1994,
+          "p95": 18.3264
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.0479957021119395,
+          "p50": 0.03770799834728241,
+          "p95": 0.10732400249242782
+        },
+        "service_without_queue_ms": {
+          "mean": 1.9060060884681425,
+          "p50": 1.742775949243456,
+          "p95": 2.9433279369711873
+        },
+        "throughput_fps": 532.9443208535647,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1536.7459,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.005106168550067332,
+          "p50": 0.004095999989658594,
+          "p95": 0.00723200011998415
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05993478865873282,
+          "p50": 0.05392000079154968,
+          "p95": 0.10307200253009796
+        },
+        "inference_ms": {
+          "mean": 1.5535931639618925,
+          "p50": 1.4842239618301392,
+          "p95": 2.016832113265991
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 6.515655555555559,
+          "p50": 5.324,
+          "p95": 11.364600000000001
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-fp16.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.04401813913949653,
+          "p50": 0.036572001552581786,
+          "p95": 0.08094000107049942
+        },
+        "service_without_queue_ms": {
+          "mean": 1.6761365093944407,
+          "p50": 1.598239970175177,
+          "p95": 2.1551720484301446
+        },
+        "throughput_fps": 591.6400181840812,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1384.2877,
+        "warmup_per_slot": 20
+      }
+    ],
+    "int8-qdq-cpu-serial": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.008175003748575865,
+          "p50": 0.004095999989658594,
+          "p95": 0.029823999851942062
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09505855909779541,
+          "p50": 0.09510400146245956,
+          "p95": 0.10406400263309479
+        },
+        "inference_ms": {
+          "mean": 1.9747924803231953,
+          "p50": 1.8510719537734985,
+          "p95": 3.161344051361084
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 13.972138339438334,
+          "p50": 13.4832,
+          "p95": 19.3908
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.20125570206609025,
+          "p50": 0.1973079999729991,
+          "p95": 0.2186079999729991
+        },
+        "service_without_queue_ms": {
+          "mean": 2.2857293642832754,
+          "p50": 2.158767991324235,
+          "p95": 3.4944360541854986
+        },
+        "throughput_fps": 434.28008690055896,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1885.8797,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.009804190532219061,
+          "p50": 0.004095999989658594,
+          "p95": 0.04383999854326248
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09449810976838018,
+          "p50": 0.09504000097513199,
+          "p95": 0.1042879968881607
+        },
+        "inference_ms": {
+          "mean": 2.072693451274737,
+          "p50": 1.8724479675292969,
+          "p95": 3.2564799785614014
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 14.585300244200253,
+          "p50": 13.6007,
+          "p95": 21.761300000000002
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.20300514285630342,
+          "p50": 0.1981079999729991,
+          "p95": 0.2205760000203736
+        },
+        "service_without_queue_ms": {
+          "mean": 2.386758525689269,
+          "p50": 2.183263996416796,
+          "p95": 3.6147279656966216
+        },
+        "throughput_fps": 415.79566612978766,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1969.7175,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.009416908499647172,
+          "p50": 0.004095999989658594,
+          "p95": 0.03155200183391571
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09507715743449,
+          "p50": 0.09497600048780441,
+          "p95": 0.10601600259542465
+        },
+        "inference_ms": {
+          "mean": 2.053483057662535,
+          "p50": 1.8754240274429321,
+          "p95": 3.1868159770965576
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 14.458852503052489,
+          "p50": 13.7219,
+          "p95": 21.3632
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.2017188913303342,
+          "p50": 0.1977079999729991,
+          "p95": 0.2178760000203736
+        },
+        "service_without_queue_ms": {
+          "mean": 2.365734598565592,
+          "p50": 2.1845599784930236,
+          "p95": 3.5289640397165902
+        },
+        "throughput_fps": 419.36699240746043,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1952.9434,
+        "warmup_per_slot": 20
+      }
+    ],
+    "int8-qdq-cpu-async": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.008979184396669579,
+          "p50": 0.004095999989658594,
+          "p95": 0.023584000766277313
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09808972894108339,
+          "p50": 0.09411200135946274,
+          "p95": 0.13020800054073334
+        },
+        "inference_ms": {
+          "mean": 1.9592766230505174,
+          "p50": 1.8512320518493652,
+          "p95": 2.524928092956543
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 10.887296581196571,
+          "p50": 10.9265,
+          "p95": 15.0823
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.2037528009743051,
+          "p50": 0.19807600002037362,
+          "p95": 0.2305079999729991
+        },
+        "service_without_queue_ms": {
+          "mean": 2.2774551139193524,
+          "p50": 2.1701719626568257,
+          "p95": 2.8749479201818815
+        },
+        "throughput_fps": 489.4373269526801,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1673.3501,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.007805264985327574,
+          "p50": 0.004095999989658594,
+          "p95": 0.026655999943614006
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.0959301002241753,
+          "p50": 0.09126400202512741,
+          "p95": 0.12950399518013
+        },
+        "inference_ms": {
+          "mean": 1.9649242089927124,
+          "p50": 1.8494080305099487,
+          "p95": 2.7026240825653076
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 10.19790158730159,
+          "p50": 8.777899999999999,
+          "p95": 17.0882
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.2021119267435405,
+          "p50": 0.1981760000203736,
+          "p95": 0.21647600002037362
+        },
+        "service_without_queue_ms": {
+          "mean": 2.2792247365989926,
+          "p50": 2.1563400020897387,
+          "p95": 3.0413199960594066
+        },
+        "throughput_fps": 482.0610316341516,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1698.955,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.00812655438638323,
+          "p50": 0.004095999989658594,
+          "p95": 0.027103999629616737
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.09785560940156926,
+          "p50": 0.09206400066614151,
+          "p95": 0.1319040060043335
+        },
+        "inference_ms": {
+          "mean": 2.04627688216348,
+          "p50": 1.9441920518875122,
+          "p95": 2.683648109436035
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 11.958048107448116,
+          "p50": 12.4096,
+          "p95": 18.0901
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cpu",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.20464864957205478,
+          "p50": 0.1987760000203736,
+          "p95": 0.22377600002037362
+        },
+        "service_without_queue_ms": {
+          "mean": 2.3651917004074923,
+          "p50": 2.259232043089438,
+          "p95": 3.0199761124496347
+        },
+        "throughput_fps": 465.15759471153865,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1760.6936,
+        "warmup_per_slot": 20
+      }
+    ],
+    "int8-qdq-cuda-serial": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.007670349246448177,
+          "p50": 0.004095999989658594,
+          "p95": 0.02985600009560585
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05332610502461556,
+          "p50": 0.05337600037455559,
+          "p95": 0.06230400130152702
+        },
+        "inference_ms": {
+          "mean": 1.963464946246118,
+          "p50": 1.8706879615783691,
+          "p95": 2.640000104904175
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 6.835722588522584,
+          "p50": 4.9289000000000005,
+          "p95": 13.684899999999999
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.038703907199722595,
+          "p50": 0.033471999537944795,
+          "p95": 0.051499999058246614
+        },
+        "service_without_queue_ms": {
+          "mean": 2.069578738730334,
+          "p50": 1.973128027437255,
+          "p95": 2.738124103880674
+        },
+        "throughput_fps": 472.18403623606025,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1734.4932,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.00807056415761265,
+          "p50": 0.004095999989658594,
+          "p95": 0.03049599938094616
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05437034434298911,
+          "p50": 0.053599998354911804,
+          "p95": 0.06560000032186508
+        },
+        "inference_ms": {
+          "mean": 1.989414913459284,
+          "p50": 1.8756159543991089,
+          "p95": 3.099008083343506
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 7.946766666666663,
+          "p50": 6.0543,
+          "p95": 15.9418
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.04166610990656833,
+          "p50": 0.03399599988460541,
+          "p95": 0.0607560009598732
+        },
+        "service_without_queue_ms": {
+          "mean": 2.1003445203890414,
+          "p50": 1.9840400445975361,
+          "p95": 3.2176558966204527
+        },
+        "throughput_fps": 466.5505739967724,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1755.4367,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.005338920712452814,
+          "p50": 0.004095999989658594,
+          "p95": 0.005280000157654285
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05450709650386239,
+          "p50": 0.053599998354911804,
+          "p95": 0.06249599903821945
+        },
+        "inference_ms": {
+          "mean": 1.8774193686880034,
+          "p50": 1.8403840065002441,
+          "p95": 2.1752960681915283
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 6.251537851037859,
+          "p50": 4.5437,
+          "p95": 12.4899
+        },
+        "mode": "serial",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.03969748957983726,
+          "p50": 0.033928000128269194,
+          "p95": 0.050972000801563264
+        },
+        "service_without_queue_ms": {
+          "mean": 1.983236990258269,
+          "p50": 1.9450719763137398,
+          "p95": 2.296364094184339
+        },
+        "throughput_fps": 490.471233862134,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1669.8227,
+        "warmup_per_slot": 20
+      }
+    ],
+    "int8-qdq-cuda-async": [
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.006596063544305089,
+          "p50": 0.004095999989658594,
+          "p95": 0.024032000452280045
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.05920023440016076,
+          "p50": 0.05417599901556969,
+          "p95": 0.10307200253009796
+        },
+        "inference_ms": {
+          "mean": 1.9684205730610569,
+          "p50": 1.8982720375061035,
+          "p95": 2.406719923019409
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 7.833648962148959,
+          "p50": 6.4064,
+          "p95": 13.42
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.04599399753689449,
+          "p50": 0.03882799942493439,
+          "p95": 0.08643599973917007
+        },
+        "service_without_queue_ms": {
+          "mean": 2.087091088322634,
+          "p50": 2.012796052029729,
+          "p95": 2.5227280306153
+        },
+        "throughput_fps": 486.45527937619687,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1683.608,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.006913797328901342,
+          "p50": 0.004095999989658594,
+          "p95": 0.023840000852942467
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.062341743609407446,
+          "p50": 0.05615999922156334,
+          "p95": 0.11324799805879593
+        },
+        "inference_ms": {
+          "mean": 2.044019885115571,
+          "p50": 1.9434239864349365,
+          "p95": 2.5126399993896484
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 8.66774004884005,
+          "p50": 6.6041,
+          "p95": 15.4123
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.04904872773133758,
+          "p50": 0.04052400116324425,
+          "p95": 0.09307200192213058
+        },
+        "service_without_queue_ms": {
+          "mean": 2.1684302587913207,
+          "p50": 2.0728999434351922,
+          "p95": 2.6386759290128943
+        },
+        "throughput_fps": 479.7951468047196,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1706.9785,
+        "warmup_per_slot": 20
+      },
+      {
+        "backend": "trt",
+        "d2h_ms": {
+          "mean": 0.006735589788198671,
+          "p50": 0.004095999989658594,
+          "p95": 0.01635199971497059
+        },
+        "frames": 819,
+        "h2d_ms": {
+          "mean": 0.063020815592946,
+          "p50": 0.05718399956822395,
+          "p95": 0.11100800335407257
+        },
+        "inference_ms": {
+          "mean": 2.06444768605797,
+          "p50": 1.9884159564971924,
+          "p95": 2.6095681190490723
+        },
+        "latency_including_read_and_queue_ms": {
+          "mean": 9.166363736263731,
+          "p50": 6.8845,
+          "p95": 15.4168
+        },
+        "mode": "async",
+        "model": "artifacts\\models\\yolo26n-int8-qdq.engine",
+        "ort_cuda": false,
+        "preprocess": "cuda",
+        "preprocess_and_host_setup_ms": {
+          "mean": 0.049487399203924316,
+          "p50": 0.0424519994199276,
+          "p95": 0.09238000046014785
+        },
+        "service_without_queue_ms": {
+          "mean": 2.1912159106674562,
+          "p50": 2.119576063256711,
+          "p95": 2.768711915627122
+        },
+        "throughput_fps": 493.0482009700588,
+        "timing_scope": "wall includes image reading, bounded queues, processing, JSONL and optional tensor writes; CUDA stages use events; ORT inference includes its transfers",
+        "wall_ms": 1661.0952,
+        "warmup_per_slot": 20
+      }
+    ]
+  },
+  "resource_samples": {
+    "scope": "20ms sampled device-wide VRAM includes desktop/background applications; process RSS is native executable only; peaks are lower-bound sampled observations",
+    "cases": {
+      "fp16-serial": {
+        "device_vram_baseline_MiB": 1861.6171875,
+        "device_vram_peak_MiB": 2002.83984375,
+        "device_vram_peak_minus_baseline_MiB": 141.22265625,
+        "native_rss_peak_MiB": 272.0390625,
+        "samples": 92
+      },
+      "fp16-async": {
+        "device_vram_baseline_MiB": 1856.6796875,
+        "device_vram_peak_MiB": 2014.52734375,
+        "device_vram_peak_minus_baseline_MiB": 157.84765625,
+        "native_rss_peak_MiB": 270.2265625,
+        "samples": 96
+      },
+      "int8-qdq-async": {
+        "device_vram_baseline_MiB": 1865.4296875,
+        "device_vram_peak_MiB": 2032.65234375,
+        "device_vram_peak_minus_baseline_MiB": 167.22265625,
+        "native_rss_peak_MiB": 293.3828125,
+        "samples": 115
+      }
+    }
+  }
+}

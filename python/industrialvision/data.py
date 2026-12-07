@@ -17,9 +17,13 @@ def prepare_neu(source, dest, seed=42):
         if p.suffix.lower() in {'.jpg','.png','.bmp','.jpeg'}:
             if p.stem in images: raise ValueError(f'duplicate image stem {p.stem}')
             images[p.stem]=p
+    annotations=sorted(source.rglob('*.xml'))
+    ids=[p.stem for p in annotations]
+    if len(ids)!=len(set(ids)):raise ValueError('duplicate annotation ID')
+    if set(images)!=set(ids):raise ValueError(f'image/annotation mismatch: missing annotations {sorted(set(images)-set(ids))[:5]}, missing images {sorted(set(ids)-set(images))[:5]}')
     records=[]
     hashes=set()
-    for xml in sorted(source.rglob('*.xml')):
+    for xml in annotations:
         if xml.stem not in images: raise ValueError(f'missing image: {xml.stem}')
         p=images[xml.stem]; image=cv2.imread(str(p))
         if image is None: raise ValueError(f'corrupt image: {p}')

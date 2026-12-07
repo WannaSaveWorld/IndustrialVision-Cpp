@@ -52,8 +52,9 @@ host uses RTX 5060 / CUDA toolkit 12.8 / TensorRT 10.16.1.11. Install matching
 GPU dependencies before the package; use an isolated environment.
 
 ```powershell
-python -m pip install -e .
+python -m pip install -e ".[dev,bench]"
 python -m pytest -q --basetemp work/pytest
+python scripts/download_neu.py
 industrialvision prepare path/to/NEU-DET-corrected data/neu
 python scripts/train_baseline.py
 ```
@@ -64,7 +65,18 @@ Use the resulting `best.pt` under `artifacts/train_e2e/yolo26n/weights/`.
 python scripts/export_and_build.py --weights artifacts/train_e2e/yolo26n/weights/best.pt --precision fp16
 ```
 
-The final reproduction runner builds and evaluates all supported precisions.
+The final reproduction runner builds and evaluates all supported precisions,
+checks eager FP32 alignment, samples resources and writes the results report:
+
+```powershell
+python scripts/reproduce.py
+```
+
+After a verified model/SDK-matched engine build, `--skip-build` reruns evaluation
+and benchmarking without rebuilding. It validates cached engine provenance.
+Install TensorRT 10.16 Python bindings and matching libraries separately before
+building engines. INT8 uses `scripts/quantize_explicit.py`; legacy implicit
+calibration is deliberately not used after an observed Myelin build failure.
 
 ## Native build
 

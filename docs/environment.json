@@ -1,0 +1,17 @@
+{
+  "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.5.5",
+    "opencv-python": "5.1.0.95",
+    "PyYAML": "6.0.4",
+    "onnx": "1.23.2",
+    "onnxruntime-gpu": "1.23.2",
+    "ultralytics": "8.4.220",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "pytest": "9.2.0",
+    "cmake": "4.5.1",
+    "ninja": "1.13.2",
+    "tensorrt_runtime": "10.16.1.11"
+  }
+}

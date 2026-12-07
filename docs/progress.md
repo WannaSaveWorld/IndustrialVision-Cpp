@@ -14,3 +14,13 @@
 - Initial 60-epoch experiment selected NMS-branch checkpoints; superseded by 100-epoch run with nms=False and validation selecting the deployment branch.
 - Legacy implicit INT8 hit Myelin build failure. Explicit Q/DQ Conv PTQ with unquantized FP32 biases built and ran successfully; final evaluation uses explicit method.
 - CUDA/OpenCV uint8 resize rounding tolerance is 1/255; CPU/GPU accuracy measured separately.
+- Final review: independent read-only reviewer found no Critical defects, three Important defects. Fixed nonfinite output handling, orphan annotations and calibration sidecar binding; regression tests cover all three.
+- Also fixed review portability findings: supported image suffixes, user-overridable CUDA architecture, assertions active under Release MSVC/GCC/Clang.
+- Final: fixed AP matching policy after comparing against the pinned upstream evaluator. High-confidence duplicate regression failed (AP50=0.5), then passed after using confidence-ranked matching.
+- Final: fixed process resource sampling after replacing PowerShell subprocess launching with direct native execution. No execution-policy changes were made.
+- Final native build: 2/2 tests pass on actual RTX 5060; Python suite: 16/16 pass. Linux CI configured, not yet executed remotely.
+- Final end-to-end experiment: 100 epochs; 273 held-out images; PyTorch CPU and TRT FP32 mAP50 0.7363724, native ORT CPU 0.7363712. FP16/CUDA mAP50 0.7355818.
+- Three repeated 819-frame runs per configuration completed without concurrent training. FP16 CUDA async median wall throughput 581.9 FPS. INT8 has material accuracy loss and lower throughput; FP16 recommended.
+- Ruling: retain INT8 as an honest comparison rather than promise gains. No Qt, additional detector architecture or fabricated production deployment.
+- Ruling: this is a new standalone Git repository, not a feature fork; retain implementation branch, no unrelated branch merge.
+- GitHub CLI provisioned locally but auth status is not logged in. No remote repository was created or pushed; source archive and local Git history are the delivery.

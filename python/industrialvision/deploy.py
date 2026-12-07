@@ -2,11 +2,8 @@
 from pathlib import Path
 import hashlib
 import json
-import cv2
-import numpy as np
 import onnx as onnxlib
-from .geometry import letterbox
-from .model import calibration_images
+from .quantization import verify_provenance
 
 def build_engine(onnx, dest, precision='fp16', dataset=None, calibration_count=256):
     import torch
@@ -23,27 +20,13 @@ def build_engine(onnx, dest, precision='fp16', dataset=None, calibration_count=2
     config.clear_flag(trt.BuilderFlag.TF32)
     config.profiling_verbosity=trt.ProfilingVerbosity.DETAILED
     explicit=any(n.op_type=='QuantizeLinear' for n in onnxlib.load(str(source)).graph.node)
-    chosen=[]
+    provenance=None
     if precision in {'fp16','int8'}:config.set_flag(trt.BuilderFlag.FP16)
-    if precision=='int8' and explicit:
-        if not dataset:raise ValueError('INT8 requires a training dataset')
-        chosen=calibration_images(dataset,calibration_count)
-    elif precision=='int8':
-        if not dataset:raise ValueError('INT8 requires a training dataset')
-        chosen=calibration_images(dataset,calibration_count)
-        class Calibrator(trt.IInt8EntropyCalibrator2):
-            def __init__(self):
-                super().__init__();self.index=0;self.tensor=torch.empty(shape,device='cuda',dtype=torch.float32)
-            def get_batch_size(self):return 1
-            def get_batch(self,names):
-                if self.index==len(chosen):return None
-                image=cv2.imread(str(chosen[self.index]));self.index+=1
-                if image is None:raise ValueError('corrupt calibration image')
-                arr,_=letterbox(image,shape[2]);self.tensor.copy_(torch.from_numpy(arr));torch.cuda.synchronize()
-                return [self.tensor.data_ptr()]
-            def read_calibration_cache(self):return None
-            def write_calibration_cache(self,cache):dest.with_suffix('.calibration.cache').write_bytes(cache)
-        calibrator=Calibrator();config.set_flag(trt.BuilderFlag.INT8);config.int8_calibrator=calibrator
+    if precision=='int8':
+        if not explicit or not dataset:raise ValueError('INT8 requires an explicit QDQ graph and its calibration provenance')
+        provenance=verify_provenance(source,dataset)
+        if provenance['preprocessing']['size']!=shape[2]:raise ValueError('calibration input size mismatch')
+    elif explicit:raise ValueError('QDQ graph must be labeled int8, not floating-point precision')
     serialized=builder.build_serialized_network(network,config)
     if serialized is None:raise RuntimeError(f'TensorRT failed to build {precision}')
     dest.write_bytes(bytes(serialized))
@@ -52,8 +35,7 @@ def build_engine(onnx, dest, precision='fp16', dataset=None, calibration_count=2
         inspector=engine.create_engine_inspector();layers=inspector.get_engine_information(trt.LayerInformationFormat.JSON)
     dest.with_suffix('.layers.json').write_text(layers,encoding='utf-8')
     metadata={'precision_request':precision,'explicit_qdq':explicit,'onnx_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'engine_sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),
-              'tensorrt':trt.__version__,'gpu':torch.cuda.get_device_name(0),'shape':shape,'calibration_split':'train' if chosen else None,
-              'calibration_images':[{'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in chosen],
+              'tensorrt':trt.__version__,'gpu':torch.cuda.get_device_name(0),'shape':shape,'calibration_provenance':provenance,
               'note':'Precision is a builder request, not proof all layers run in requested precision; inspect layers. FP32 reference has TF32 disabled.'}
     dest.with_suffix('.metadata.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
     return dest

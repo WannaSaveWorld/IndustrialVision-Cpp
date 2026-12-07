@@ -3,7 +3,8 @@ import numpy as np
 
 def calibration_images(dataset, count=256):
     if count<1:raise ValueError('calibration count must be positive')
-    images=sorted((Path(dataset)/'images'/'train').glob('*.jpg'))
+    if not (Path(dataset)/'images'/'train').is_dir():raise ValueError('training calibration directory missing')
+    images=sorted(p for p in (Path(dataset)/'images'/'train').iterdir() if p.is_file() and p.suffix.lower() in {'.jpg','.jpeg','.png','.bmp'})
     if not images:raise ValueError('no training calibration images')
     # Spread selections through the alphabetically class-grouped manifest.
     return [images[i] for i in np.linspace(0,len(images)-1,min(count,len(images)),dtype=int)]

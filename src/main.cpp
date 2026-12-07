@@ -20,6 +20,13 @@ struct Job{size_t index;fs::path path;cv::Mat image;Clock::time_point begin;};
 struct Result{Job job;iv::Inference inference;iv::Transform transform;double latency;};
 
 int run(int argc,char** argv){
+    if(argc==2&&std::string(argv[1])=="--help"){
+        std::cout<<"IndustrialVision: --model PATH --input IMAGE_OR_FOLDER --output JSONL\n"
+                 <<"  --backend trt|ort --mode serial|async --preprocess cpu|cuda\n"
+                 <<"  --warmup N --repeat N --conf FLOAT --classes N --summary JSON\n"
+                 <<"  --ort-cuda 0|1 --tensor-dir DIRECTORY\n"
+                 <<"ORT requires serial/cpu; CUDA provider additionally requires a CUDA-enabled ORT SDK.\n";return 0;
+    }
     std::map<std::string,std::string> args;
     for(int i=1;i<argc;i+=2){if(i+1>=argc)throw std::invalid_argument("arguments are --key value pairs");args.emplace(argv[i],argv[i+1]);}
     auto get=[&](std::string key,std::string fallback=""){auto it=args.find(key);return it==args.end()?fallback:it->second;};
@@ -60,7 +67,7 @@ int run(int argc,char** argv){
     std::thread writer([&]{try{
         std::ofstream out(outpath);if(!out)throw std::runtime_error("cannot write results");
         Result result;while(outgoing.pop(result)){
-            auto pp=Clock::now();auto detections=iv::decode(result.inference.output,result.transform,conf,classes);
+            auto pp=Clock::now();result.latency=elapsed(result.job.begin,pp);auto detections=iv::decode(result.inference.output,result.transform,conf,classes);
             json boxes=json::array();for(const auto& d:detections)boxes.push_back({d.x1,d.y1,d.x2,d.y2,d.score,d.label});
             double post=elapsed(pp,Clock::now());auto& r=result.inference;
             json row={{"index",result.job.index},{"id",result.job.path.stem().string()},{"width",result.transform.width},{"height",result.transform.height},{"detections",boxes},
